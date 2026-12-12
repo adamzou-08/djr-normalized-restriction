@@ -1,0 +1,364 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib manifest fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Mathlib checkout fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Flags -j2 --tstack=131072 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true
+Lean modules 47
+SHA256 01b268b99e96e1ada659efb825ca213cb17fe33c37d304c0e823481aa99c3e21 AnalyticCoverTaylor.lean
+SHA256 3899aab4ebfca652522fea37e4b07d962a9e436738462204fd3abaf5fb068530 GreedyNet.lean
+SHA256 88e8e7f96eb27990752cf999d2c56b0fd392f778ec7dc3664f5e6e4a571b3974 Levels.lean
+'DJR.Greedy.intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 f4cc96cf87b2a1dec1f089b3995847f69a6aad606555240015a24d3fa838c08b Scaling.lean
+'DJR.center_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DJR.sum_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 8fe99197beac3e3f0418ddd596be1235934a08dd21ed04df08514dd69d65885e DJRProblem.lean
+SHA256 bf04c9e9bb6876850af2f4c3dab20020bec5f9080f1cea948aae771077f9524b DJRDualBase.lean
+'DJR.cutoff_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DJR.small_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 2bc509cc3929a44c5539a759ad2001f77acb7d2a024f50a7782796ab9ca79160 DJRInterpolationBase.lean
+SHA256 65e6837b5493fb8bf8eaf19ef88699112d29a47b906945de0d7f15e09dd7be38 DJRInterpolationScale.lean
+SHA256 d7d8d590c7bd0f35af2871165418104efb0cc312ae49029537fd265981b0ebd5 GridCosts.lean
+SHA256 b70dbb4a42049390786ebd8c289e961cacaaf3e2147883bc084c6c7c0988f1dd GridCount.lean
+SHA256 cf7bddd9d8821d2238923cbee34f95fcc88f833236a0e5684bf9f15ae6fcec2a Sampling.lean
+'DJR.GridCosts.grid_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DJR.GridCosts.grid_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DJR.GridCosts.cutoff_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DJR.GridCosts.cutoff_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DJR.GridCosts.grid_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DJR.GridCosts.tail_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 088a246fef47960c9b5ce410986b730c5ca5bb52e6f903cbd1dec0f55c091bcb ComplexEntropy.lean
+'DJR.sampling_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 a62cd23a68d2e51cf8e01bab9ba04f40bd12ad32782e28d48da44689bf0b063f MultiGreedy.lean
+'DJR.GridCosts.layer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 86d77215efe36c8211dec37f55a7e8d63d20e310e058821f6a5cbb190cc79698 AnalyticCoverEnergy.lean
+'DJR.Greedy.compressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 52d5ef6834b904c6d5d6a22107c44003bf123f186b3b3d6e07255f3ef7da9f74 NoLog.lean
+SHA256 c830dd764cb452b904322b2ee700ae0857a5cfac574cb68072ac6e6eb2d5c997 Mostly.lean
+SHA256 ffefd05161bfa32cba8c22b96caebf8034187e8422eff07896f74e3133d284a6 DJRDual.lean
+'DJR.no_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 b481bc1e5a94d98a506e98140b9b5da7d9c9ba694017bae19e5daee2b147a5c0 DJRInterpolation.lean
+SHA256 55dc1fe7102f8ee9edb663524f947c736bafe77ab66ff9922cc0c9d4b4d68164 SampleTail.lean
+SHA256 1feb7363ff0124a425f67078aa7f784aeedfe2effae436456992a3a01e51fdfb QuantitativeCover.lean
+'DJR.Greedy.log_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DJR.Greedy.scaled_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 dcabb7db0c6a0bd4462a16b27ea76237bf661023d9dc54800b551758ce762f34 WeightedBands.lean
+SHA256 2f3c601ab797df395dad48b2c24b47c335b16cbc7909fc71452afa7aced8b6ab DJRCorollaryScale.lean
+SHA256 2639113c5365f7e35d7dabbffcf75e9cb75c1944f3f0067283ab990e905f0e9a DJRDualTruncate.lean
+'DJR.weighted_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 afd16960fb93f2d062891bb3b834a6f1842783d30ce9b24329f27490491efb0f EntropyBound.lean
+SHA256 e8e557bd1fc736aee21a41a837bd1c369a00cdcccd33c0b604b859dcbab43254 SampleTailNet.lean
+SHA256 fb37649037614df358bd8c54ac0611bd19ae72885e7a189e9882b5f513c20368 DJRInterpolationLeast.lean
+'DJR.Greedy.joint_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 8187550d81e6610724ef2998036c413bcab62b1d5509b042a7863a4553ecac98 ClassBounds.lean
+SHA256 b653d7132d2b22a37ee5e4739b0104de6a20791a1d6af4cb7dfac6f8fa4a2cb0 WeightedBandsDual.lean
+SHA256 84a77229c40bcec546c75011b7eee2a286010b325bd57801cdb8b28697700136 DJRCorollary.lean
+SHA256 8bc28e25d383563a30e5270a8a3e10340f3c1864a78a429f2b192baacfd08ce0 AnalyticCoverStep.lean
+'DJR.weighted_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 0dc3c15d8472470e8a9f4c7bafc99f729737895559c6230319d7adeff2cd04f2 DJRInterpolationActual.lean
+'DJR.selection_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 c476a0caee643563ef9a0038b2728aa5ad9b39d12216cdbe83a6dc49bb9a3f9b DJRDualSmall.lean
+SHA256 e29ee07038959b12933eb8365b12010cb3dd9231c5a2e45c9fa50590b89f7b6d LargeCoords.lean
+SHA256 4f17a4d8a6908565137022f98dc82b33d78e61fb9597f57449b64c31e7c81908 GridApply.lean
+SHA256 1d5426c2cd6c1ca4696305b5bc883ee9d8366db4bfed57f078b83bfd72f8bb8a GridOldRate.lean
+SHA256 0fa2e818b57312785add1ed315c004b834c64a620214478ec16ab5337838b475 AnalyticCover.lean
+'DJR.Selection.original_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DJR.Selection.original_endpoint_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DJR.AnalyticCover.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 927bb3c333bd124334b3ee915dc53419dfb68a44420f74f54666b9c1ff3e7941 DJRInterpolationNorm.lean
+SHA256 de70c7749d1c88fda4bbc5c3c20cb22c56a7f51ceb8e137fd541167fb991bd72 TailApply.lean
+'DJR.GridCosts.grid_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 15fa07b17d596630ac3196441739e9d575e9ee87832032d4845b0fbd347dc9f7 AnalyticCoverNet.lean
+'DJR.AnalyticCover.netSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 679ee927392fd41c791a9222e11c84afae19107380bcccb7cc0233d321a3554a GridJoin.lean
+'DJR.GridCosts.grid_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 b5944475b961840a331c5c4268832f142e8e6c12c4599effb15ddcab020d9cfb Upper.lean
+'DJR.upper_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 83d6025a2e768f12dcae7aae5942c451e004ec9fea82e2bf8e1842716735b76e GridOldMain.lean
+SHA256 adb0d453b827998d3e6acb97fed84ca71a4f366215b19013486f9ce054c90009 Selection.lean
+SHA256 bfcc05790b96e6b80a1be1464e8ec7c7cc175f9a2df307eb7b22003c2c54131a GridOldRateFinal.lean
+'DJR.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DJR.selection_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DJR.conjecture_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DJR.original_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DJR.original_endpoint_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 2f71759018adbe31eb302f97dd785c222d148e7bf8abc256ae44dba55542e92b Direct.lean
+SHA256 bef28ff66e94bfc6fb5a15872f6c110d8090ea73dc8abc3d63d10473eee5fcea Typical.lean
+'DJR.original_theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DJR.normalized_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 3917ade8f533a28b7702165db7af25e47184a6be2ddb7bf41860b9a8f654bc62 Audit.lean
+DJR.normalized_selection.{v} {p b : ℝ} (hp : 2 < p) (hb : 1 ≤ b) :
+  ∃ C,
+    0 < C ∧
+      ∀ (q : ℝ),
+        2 ≤ q →
+          q ≤ p →
+            ∀ {Ω : Type v} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+              [MeasureTheory.IsProbabilityMeasure μ] {m : ℕ},
+              1 ≤ m →
+                ∀ (φ : Fin m → Ω → ℂ),
+                  (∀ (i : Fin m), MeasureTheory.AEStronglyMeasurable (φ i) μ) →
+                    (∀ (i : Fin m), ∀ᵐ (x : Ω) ∂μ, ‖φ i x‖ ≤ b) →
+                      (∀ (i j : Fin m), ∫ (x : Ω), φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) →
+                        ∃ K,
+                          1 ≤ K ∧
+                            IsLeast
+                                {k |
+                                  0 ≤ k ∧
+                                    ∀ (a : Fin m → ℂ),
+                                      MeasureTheory.lpNorm (fun x => ∑ i, a i * φ i x) (ENNReal.ofReal q) μ ≤
+                                        k * ↑m ^ (1 / 2 - 1 / q) *
+                                          MeasureTheory.lpNorm a (ENNReal.ofReal q) MeasureTheory.Measure.count}
+                                K ∧
+                              ∃ J,
+                                J.Nonempty ∧
+                                  (2 * b ^ 2)⁻¹ * (↑m / K ^ 2) ^ (q / p) ≤ ↑J.card ∧
+                                    ↑J.card ≤ (1 + b ^ 2) * (↑m / K ^ 2) ^ (q / p) ∧
+                                      ∀ (a : ↥J → ℂ),
+                                        MeasureTheory.lpNorm (fun x => ∑ i, a i * φ (↑i) x) (ENNReal.ofReal p) μ ≤
+                                          C * ↑J.card ^ (1 / 2 - 1 / p) *
+                                            MeasureTheory.lpNorm a (ENNReal.ofReal p) MeasureTheory.Measure.count
+'DJR.normalized_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.conjecture_4_2.{v} {q p b : ℝ} (hq : 2 ≤ q) (hqp : q < p) (hb : 1 ≤ b) :
+  ∃ C,
+    0 < C ∧
+      ∀ {Ω : Type v} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+        {m : ℕ},
+        1 ≤ m →
+          ∀ (φ : Fin m → Ω → ℂ),
+            (∀ (i : Fin m), MeasureTheory.AEStronglyMeasurable (φ i) μ) →
+              (∀ (i : Fin m), ∀ᵐ (x : Ω) ∂μ, ‖φ i x‖ ≤ b) →
+                (∀ (i j : Fin m), ∫ (x : Ω), φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) →
+                  ∃ J,
+                    J.Nonempty ∧
+                      (2 * b ^ 2)⁻¹ * (↑m / DJR.kStar μ φ Finset.univ q ^ 2) ^ (q / p) ≤ ↑J.card ∧
+                        ↑J.card ≤ (1 + b ^ 2) * (↑m / DJR.kStar μ φ Finset.univ q ^ 2) ^ (q / p) ∧ DJR.kStar μ φ J p ≤ C
+'DJR.conjecture_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.selection_endpoint.{v} {p b : ℝ} (hp : 2 < p) (hb : 1 ≤ b) :
+  ∃ C,
+    0 < C ∧
+      ∀ (q : ℝ),
+        2 ≤ q →
+          q ≤ p →
+            ∀ {Ω : Type v} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+              [MeasureTheory.IsProbabilityMeasure μ] {m : ℕ},
+              1 ≤ m →
+                ∀ (φ : Fin m → Ω → ℂ),
+                  DJR.System μ φ b →
+                    ∃ J,
+                      J.Nonempty ∧
+                        (2 * b ^ 2)⁻¹ * (↑m / DJR.kStar μ φ Finset.univ q ^ 2) ^ (q / p) ≤ ↑J.card ∧
+                          ↑J.card ≤ (1 + b ^ 2) * (↑m / DJR.kStar μ φ Finset.univ q ^ 2) ^ (q / p) ∧
+                            DJR.kStar μ φ J p ≤ C
+'DJR.selection_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.concentration.{v} {p b ε : ℝ} (hp : 2 < p) (hb : 1 ≤ b) (he : 0 < ε) (he' : ε < 1) :
+  ∃ C,
+    0 < C ∧
+      ∀ {Ω : Type v} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+        {m : ℕ} (φ : Fin m → Ω → ℂ),
+        DJR.System μ φ b →
+          ∀ (n : ℕ),
+            1 ≤ n →
+              n ≤ m →
+                ∀ (h : ℝ),
+                  √↑n ≤ h →
+                    h ≤ ↑n →
+                      ↑{J ∈ Finset.powersetCard n Finset.univ |
+                                (1 + ε) * √(↑n / ↑m) * DJR.kStar μ φ Finset.univ p + C * (h / √↑n) ^ (1 - 2 / p) <
+                                  DJR.kStar μ φ J p}.card /
+                          ↑(m.choose n) ≤
+                        Real.exp (-h * Real.log (Real.exp 1 / (↑n / ↑m)))
+'DJR.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.kStar_norm_characterization.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {m : ℕ} {φ : Fin m → Ω → ℂ} {J : Finset (Fin m)} {p b : ℝ} (hp : 2 ≤ p)
+  (hb : 1 ≤ b) (hJ : J.Nonempty) (hφ : DJR.System μ φ b) :
+  IsLeast
+    {K |
+      0 ≤ K ∧
+        ∀ (a : ↥J → ℂ),
+          MeasureTheory.lpNorm (fun x => ∑ i, a i * φ (↑i) x) (ENNReal.ofReal p) μ ≤
+            K * ↑J.card ^ (1 / 2 - 1 / p) * MeasureTheory.lpNorm a (ENNReal.ofReal p) MeasureTheory.Measure.count}
+    (DJR.kStar μ φ J p)
+'DJR.kStar_norm_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.upper_uniform.{v} {p b ε : ℝ} (hp : 2 < p) (hb : 1 ≤ b) (he : 0 < ε) (he' : ε < 1) :
+  ∃ C,
+    0 < C ∧
+      ∀ {X : Type v} [inst : MeasurableSpace X] {ν : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure ν]
+        {M : ℕ} {ψ : Fin M → X → ℂ}, DJR.System ν ψ b → DJR.Upper ν ψ p ε C 1
+'DJR.upper_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.original_theorem_one.{v} {p b : ℝ} (hp : 2 < p) (hb : 1 ≤ b) :
+  ∃ C,
+    0 < C ∧
+      ∀ {γ : ℝ},
+        0 < γ →
+          ∀ {Ω : Type v} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
+            {m : ℕ} {φ : Fin m → Ω → ℂ},
+            DJR.System μ φ b →
+              ∀ (n : ℕ),
+                1 ≤ n →
+                  n ≤ m →
+                    ↑n ≤ ↑m ^ (1 - γ) →
+                      ∀ (h : ℝ),
+                        √↑n ≤ h →
+                          h ≤ ↑n →
+                            ↑{J ∈ Finset.powersetCard n Finset.univ |
+                                      C * (√(↑n / ↑m) * DJR.kStar μ φ Finset.univ p + (h / √↑n) ^ (1 - 2 / p)) <
+                                        DJR.kStar μ φ J p}.card /
+                                ↑(m.choose n) ≤
+                              Real.exp (-γ * h * Real.log ↑m)
+'DJR.original_theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.original_corollary.{v} {p b : ℝ} (hp : 2 < p) (hb : 1 ≤ b) :
+  ∃ C,
+    0 < C ∧
+      ∀ {q : ℝ},
+        2 ≤ q →
+          q < p →
+            ∀ {Ω : Type v} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+              [MeasureTheory.IsProbabilityMeasure μ] {m : ℕ} {φ : Fin m → Ω → ℂ},
+              b ^ (q - 2) ≤ ↑m →
+                DJR.System μ φ b →
+                  have n := ⌊(↑m / DJR.kStar μ φ Finset.univ q ^ 2) ^ (q / p)⌋₊;
+                  1 ≤ n ∧
+                    n ≤ m ∧
+                      0 < 1 - q / p ∧
+                        ↑{J ∈ Finset.powersetCard n Finset.univ | C < DJR.kStar μ φ J p}.card / ↑(m.choose n) ≤
+                          Real.exp (-(1 - q / p) * √↑n * Real.log ↑m)
+'DJR.original_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.original_endpoint_corollary.{v} {p b : ℝ} (hp : 2 < p) (hb : 1 ≤ b) :
+  ∃ C,
+    0 < C ∧
+      ∀ {κ : ℝ},
+        0 < κ →
+          ∀ {Ω : Type v} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
+            {m : ℕ} {φ : Fin m → Ω → ℂ},
+            b ^ (p - 2) ≤ ↑m →
+              DJR.System μ φ b →
+                ↑m ^ κ ≤ DJR.kStar μ φ Finset.univ p →
+                  have n := ⌊↑m / DJR.kStar μ φ Finset.univ p ^ 2⌋₊;
+                  1 ≤ n ∧
+                    n ≤ m ∧
+                      ↑{J ∈ Finset.powersetCard n Finset.univ | C < DJR.kStar μ φ J p}.card / ↑(m.choose n) ≤
+                        Real.exp (-(2 * κ) * √↑n * Real.log ↑m)
+'DJR.original_endpoint_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.typical_selection.{v} {p b : ℝ} (hp : 2 < p) (hb : 1 ≤ b) :
+  ∃ C,
+    0 < C ∧
+      ∀ (q : ℝ),
+        2 ≤ q →
+          q ≤ p →
+            ∀ {Ω : Type v} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+              [MeasureTheory.IsProbabilityMeasure μ] {m : ℕ},
+              1 ≤ m →
+                ∀ (φ : Fin m → Ω → ℂ),
+                  DJR.System μ φ b →
+                    ∀ (n : ℕ),
+                      1 ≤ n →
+                        n ≤ max 1 ⌊(↑m / DJR.kStar μ φ Finset.univ q ^ 2) ^ (q / p)⌋₊ →
+                          n ≤ m ∧
+                            ↑{J ∈ Finset.powersetCard n Finset.univ | C < DJR.kStar μ φ J p}.card / ↑(m.choose n) ≤
+                              Real.exp (-√↑n * Real.log (Real.exp 1 / (↑n / ↑m)))
+'DJR.typical_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS strict compilation of 47 modules
+Exporting roots and their transitive dependencies DJR.normalized_selection DJR.conjecture_4_2 DJR.selection_endpoint DJR.concentration DJR.kStar_norm_characterization DJR.upper_uniform DJR.original_theorem_one DJR.original_corollary DJR.original_endpoint_corollary DJR.typical_selection
+Export size in bytes 165307355
+Replaying with leanchecker
+Lean default kernel accepts the solution
+PASS leanchecker
+Replaying with Nanoda
+theorem DJR.normalized_selection.{v} :
+  forall {p b : Real},
+  LT.lt (OfNat.ofNat 2) p → LE.le (OfNat.ofNat 1) b → Exists
+    (fun (C : Real) =>
+    And (LT.lt (OfNat.ofNat 0) C)
+      (forall (q : Real) (a._@._internal._hyg.0 : LE.le (OfNat.ofNat 2) q) (a._@._internal._hyg.0 : LE.le q p)
+        {«Ω» : Type v} [inst._@.Direct.3253997569._hygCtx._hyg.58 : MeasurableSpace «Ω»]
+        (μ : MeasureTheory.Measure «Ω»)
+        [inst._@.Direct.3253997569._hygCtx._hyg.63 : MeasureTheory.IsProbabilityMeasure μ] {m : Nat}
+        (a._@._internal._hyg.0 : LE.le (OfNat.ofNat 1) m) (φ : Fin m → «Ω» → Complex),
+      (forall (i : Fin m), MeasureTheory.AEStronglyMeasurable (φ i) μ) → (forall (i : Fin m),
+        Filter.Eventually (fun (x : «Ω») => LE.le (Norm.norm (φ i x)) b) (MeasureTheory.ae μ)) →
+      (forall (i j : Fin m),
+        Eq (MeasureTheory.integral μ (fun (x : «Ω») => HMul.hMul (φ i x) (Star.star (φ j x))))
+          (ite (Eq i j) (OfNat.ofNat 1) (OfNat.ofNat 0))) →
+      Exists
+        (fun (K : Real) =>
+        And (LE.le (OfNat.ofNat 1) K)
+          (And
+            (IsLeast
+              (Set.ofPred
+                (fun (k : Real) =>
+                And (LE.le (OfNat.ofNat 0) k)
+                  (forall (a : Fin m → Complex),
+                  LE.le
+                    (MeasureTheory.lpNorm
+                      (fun (x : «Ω») => Finset.sum Finset.univ (fun (i : Fin m) => HMul.hMul (a i) (φ i x)))
+                      (ENNReal.ofReal q) μ)
+                    (HMul.hMul
+                      (HMul.hMul k
+                        (HPow.hPow (Nat.cast m)
+                          (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HDiv.hDiv (OfNat.ofNat 1) q))))
+                      (MeasureTheory.lpNorm a (ENNReal.ofReal q) MeasureTheory.Measure.count))))) K)
+            (Exists
+              (fun (J : Finset (Fin m)) =>
+              And (Finset.Nonempty J)
+                (And
+                  (LE.le
+                    (HMul.hMul (Inv.inv (HMul.hMul (OfNat.ofNat 2) (HPow.hPow b (OfNat.ofNat 2))))
+                      (HPow.hPow (HDiv.hDiv (Nat.cast m) (HPow.hPow K (OfNat.ofNat 2))) (HDiv.hDiv q p)))
+                    (Nat.cast (Finset.card J)))
+                  (And
+                    (LE.le (Nat.cast (Finset.card J))
+                      (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow b (OfNat.ofNat 2)))
+                        (HPow.hPow (HDiv.hDiv (Nat.cast m) (HPow.hPow K (OfNat.ofNat 2))) (HDiv.hDiv q p))))
+                    (forall (a : Subtype (fun (x : Fin m) => Membership.mem J x) → Complex),
+                    LE.le
+                      (MeasureTheory.lpNorm
+                        (fun (x : «Ω») =>
+                        Finset.sum Finset.univ
+                          (fun (i : Subtype (fun (x : Fin m) => Membership.mem J x)) =>
+                          HMul.hMul (a i) (φ (Subtype.val i) x))) (ENNReal.ofReal p) μ)
+                      (HMul.hMul
+                        (HMul.hMul C
+                          (HPow.hPow (Nat.cast (Finset.card J))
+                            (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HDiv.hDiv (OfNat.ofNat 1) p))))
+                        (MeasureTheory.lpNorm a (ENNReal.ofReal p) MeasureTheory.Measure.count))))))))))) :=
+  _
+
+theorem DJR.concentration.{v} :
+  forall {p b ε : Real},
+  LT.lt (OfNat.ofNat 2) p → LE.le (OfNat.ofNat 1) b → LT.lt (OfNat.ofNat 0) ε → LT.lt ε (OfNat.ofNat 1) →
+  Exists
+    (fun (C : Real) =>
+    And (LT.lt (OfNat.ofNat 0) C)
+      (forall {«Ω» : Type v} [inst._@.Selection.2051886701._hygCtx._hyg.52 : MeasurableSpace «Ω»]
+        (μ : MeasureTheory.Measure «Ω»)
+        [inst._@.Selection.2051886701._hygCtx._hyg.57 : MeasureTheory.IsProbabilityMeasure μ] {m : Nat}
+        (φ : Fin m → «Ω» → Complex),
+      DJR.System μ φ b → (forall (n : Nat) (a._@._internal._hyg.0 : LE.le (OfNat.ofNat 1) n)
+        (a._@._internal._hyg.0 : LE.le n m) (h : Real),
+      LE.le (Real.sqrt (Nat.cast n)) h → LE.le h (Nat.cast n) → LE.le
+        (HDiv.hDiv
+          (Nat.cast
+            (Finset.card
+              (Finset.filter
+                (fun (J : Finset (Fin m)) =>
+                LT.lt
+                  (HAdd.hAdd
+                    (HMul.hMul
+                      (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) ε) (Real.sqrt (HDiv.hDiv (Nat.cast n) (Nat.cast m))))
+                      (DJR.kStar μ φ Finset.univ p))
+                    (HMul.hMul C
+                      (HPow.hPow (HDiv.hDiv h (Real.sqrt (Nat.cast n)))
+                        (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 2) p))))) (DJR.kStar μ φ J p))
+                (Finset.powersetCard n Finset.univ)))) (Nat.cast (Nat.choose m n)))
+        (Real.exp
+          (HMul.hMul (Neg.neg h)
+            (Real.log (HDiv.hDiv (Real.exp (OfNat.ofNat 1)) (HDiv.hDiv (Nat.cast n) (Nat.cast m))))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 31262 declarations with no errors
+PASS Nanoda

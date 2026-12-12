@@ -1,0 +1,177 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib manifest fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Mathlib checkout fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Flags -j2 --tstack=131072 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true
+SHA256 0eb0b414ad67e101f2b959ba0367ac35e4779e2c618fca9599189735582247d7 DJRStandalone.lean
+DJR.normalized_selection.{v} {p b : ℝ} (hp : 2 < p) (hb : 1 ≤ b) :
+  ∃ C,
+    0 < C ∧
+      ∀ (q : ℝ),
+        2 ≤ q →
+          q ≤ p →
+            ∀ {Ω : Type v} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+              [MeasureTheory.IsProbabilityMeasure μ] {m : ℕ},
+              1 ≤ m →
+                ∀ (φ : Fin m → Ω → ℂ),
+                  (∀ (i : Fin m), MeasureTheory.AEStronglyMeasurable (φ i) μ) →
+                    (∀ (i : Fin m), ∀ᵐ (x : Ω) ∂μ, ‖φ i x‖ ≤ b) →
+                      (∀ (i j : Fin m), ∫ (x : Ω), φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) →
+                        ∃ K,
+                          1 ≤ K ∧
+                            IsLeast
+                                {k |
+                                  0 ≤ k ∧
+                                    ∀ (a : Fin m → ℂ),
+                                      MeasureTheory.lpNorm (fun x => ∑ i, a i * φ i x) (ENNReal.ofReal q) μ ≤
+                                        k * ↑m ^ (1 / 2 - 1 / q) *
+                                          MeasureTheory.lpNorm a (ENNReal.ofReal q) MeasureTheory.Measure.count}
+                                K ∧
+                              ∃ J,
+                                J.Nonempty ∧
+                                  (2 * b ^ 2)⁻¹ * (↑m / K ^ 2) ^ (q / p) ≤ ↑J.card ∧
+                                    ↑J.card ≤ (1 + b ^ 2) * (↑m / K ^ 2) ^ (q / p) ∧
+                                      ∀ (a : ↥J → ℂ),
+                                        MeasureTheory.lpNorm (fun x => ∑ i, a i * φ (↑i) x) (ENNReal.ofReal p) μ ≤
+                                          C * ↑J.card ^ (1 / 2 - 1 / p) *
+                                            MeasureTheory.lpNorm a (ENNReal.ofReal p) MeasureTheory.Measure.count
+'DJR.normalized_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.conjecture_4_2.{v} {q p b : ℝ} (hq : 2 ≤ q) (hqp : q < p) (hb : 1 ≤ b) :
+  ∃ C,
+    0 < C ∧
+      ∀ {Ω : Type v} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+        {m : ℕ},
+        1 ≤ m →
+          ∀ (φ : Fin m → Ω → ℂ),
+            (∀ (i : Fin m), MeasureTheory.AEStronglyMeasurable (φ i) μ) →
+              (∀ (i : Fin m), ∀ᵐ (x : Ω) ∂μ, ‖φ i x‖ ≤ b) →
+                (∀ (i j : Fin m), ∫ (x : Ω), φ i x * star (φ j x) ∂μ = if i = j then 1 else 0) →
+                  ∃ J,
+                    J.Nonempty ∧
+                      (2 * b ^ 2)⁻¹ * (↑m / DJR.kStar μ φ Finset.univ q ^ 2) ^ (q / p) ≤ ↑J.card ∧
+                        ↑J.card ≤ (1 + b ^ 2) * (↑m / DJR.kStar μ φ Finset.univ q ^ 2) ^ (q / p) ∧ DJR.kStar μ φ J p ≤ C
+'DJR.conjecture_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.selection_endpoint.{v} {p b : ℝ} (hp : 2 < p) (hb : 1 ≤ b) :
+  ∃ C,
+    0 < C ∧
+      ∀ (q : ℝ),
+        2 ≤ q →
+          q ≤ p →
+            ∀ {Ω : Type v} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+              [MeasureTheory.IsProbabilityMeasure μ] {m : ℕ},
+              1 ≤ m →
+                ∀ (φ : Fin m → Ω → ℂ),
+                  DJR.System μ φ b →
+                    ∃ J,
+                      J.Nonempty ∧
+                        (2 * b ^ 2)⁻¹ * (↑m / DJR.kStar μ φ Finset.univ q ^ 2) ^ (q / p) ≤ ↑J.card ∧
+                          ↑J.card ≤ (1 + b ^ 2) * (↑m / DJR.kStar μ φ Finset.univ q ^ 2) ^ (q / p) ∧
+                            DJR.kStar μ φ J p ≤ C
+'DJR.selection_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.concentration.{v} {p b ε : ℝ} (hp : 2 < p) (hb : 1 ≤ b) (he : 0 < ε) (he' : ε < 1) :
+  ∃ C,
+    0 < C ∧
+      ∀ {Ω : Type v} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+        {m : ℕ} (φ : Fin m → Ω → ℂ),
+        DJR.System μ φ b →
+          ∀ (n : ℕ),
+            1 ≤ n →
+              n ≤ m →
+                ∀ (h : ℝ),
+                  √↑n ≤ h →
+                    h ≤ ↑n →
+                      ↑{J ∈ Finset.powersetCard n Finset.univ |
+                                (1 + ε) * √(↑n / ↑m) * DJR.kStar μ φ Finset.univ p + C * (h / √↑n) ^ (1 - 2 / p) <
+                                  DJR.kStar μ φ J p}.card /
+                          ↑(m.choose n) ≤
+                        Real.exp (-h * Real.log (Real.exp 1 / (↑n / ↑m)))
+'DJR.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.kStar_norm_characterization.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {m : ℕ} {φ : Fin m → Ω → ℂ} {J : Finset (Fin m)} {p b : ℝ} (hp : 2 ≤ p)
+  (hb : 1 ≤ b) (hJ : J.Nonempty) (hφ : DJR.System μ φ b) :
+  IsLeast
+    {K |
+      0 ≤ K ∧
+        ∀ (a : ↥J → ℂ),
+          MeasureTheory.lpNorm (fun x => ∑ i, a i * φ (↑i) x) (ENNReal.ofReal p) μ ≤
+            K * ↑J.card ^ (1 / 2 - 1 / p) * MeasureTheory.lpNorm a (ENNReal.ofReal p) MeasureTheory.Measure.count}
+    (DJR.kStar μ φ J p)
+'DJR.kStar_norm_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.upper_uniform.{v} {p b ε : ℝ} (hp : 2 < p) (hb : 1 ≤ b) (he : 0 < ε) (he' : ε < 1) :
+  ∃ C,
+    0 < C ∧
+      ∀ {X : Type v} [inst : MeasurableSpace X] {ν : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure ν]
+        {M : ℕ} {ψ : Fin M → X → ℂ}, DJR.System ν ψ b → DJR.Upper ν ψ p ε C 1
+'DJR.upper_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.original_theorem_one.{v} {p b : ℝ} (hp : 2 < p) (hb : 1 ≤ b) :
+  ∃ C,
+    0 < C ∧
+      ∀ {γ : ℝ},
+        0 < γ →
+          ∀ {Ω : Type v} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
+            {m : ℕ} {φ : Fin m → Ω → ℂ},
+            DJR.System μ φ b →
+              ∀ (n : ℕ),
+                1 ≤ n →
+                  n ≤ m →
+                    ↑n ≤ ↑m ^ (1 - γ) →
+                      ∀ (h : ℝ),
+                        √↑n ≤ h →
+                          h ≤ ↑n →
+                            ↑{J ∈ Finset.powersetCard n Finset.univ |
+                                      C * (√(↑n / ↑m) * DJR.kStar μ φ Finset.univ p + (h / √↑n) ^ (1 - 2 / p)) <
+                                        DJR.kStar μ φ J p}.card /
+                                ↑(m.choose n) ≤
+                              Real.exp (-γ * h * Real.log ↑m)
+'DJR.original_theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.original_corollary.{v} {p b : ℝ} (hp : 2 < p) (hb : 1 ≤ b) :
+  ∃ C,
+    0 < C ∧
+      ∀ {q : ℝ},
+        2 ≤ q →
+          q < p →
+            ∀ {Ω : Type v} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+              [MeasureTheory.IsProbabilityMeasure μ] {m : ℕ} {φ : Fin m → Ω → ℂ},
+              b ^ (q - 2) ≤ ↑m →
+                DJR.System μ φ b →
+                  have n := ⌊(↑m / DJR.kStar μ φ Finset.univ q ^ 2) ^ (q / p)⌋₊;
+                  1 ≤ n ∧
+                    n ≤ m ∧
+                      0 < 1 - q / p ∧
+                        ↑{J ∈ Finset.powersetCard n Finset.univ | C < DJR.kStar μ φ J p}.card / ↑(m.choose n) ≤
+                          Real.exp (-(1 - q / p) * √↑n * Real.log ↑m)
+'DJR.original_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.original_endpoint_corollary.{v} {p b : ℝ} (hp : 2 < p) (hb : 1 ≤ b) :
+  ∃ C,
+    0 < C ∧
+      ∀ {κ : ℝ},
+        0 < κ →
+          ∀ {Ω : Type v} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
+            {m : ℕ} {φ : Fin m → Ω → ℂ},
+            b ^ (p - 2) ≤ ↑m →
+              DJR.System μ φ b →
+                ↑m ^ κ ≤ DJR.kStar μ φ Finset.univ p →
+                  have n := ⌊↑m / DJR.kStar μ φ Finset.univ p ^ 2⌋₊;
+                  1 ≤ n ∧
+                    n ≤ m ∧
+                      ↑{J ∈ Finset.powersetCard n Finset.univ | C < DJR.kStar μ φ J p}.card / ↑(m.choose n) ≤
+                        Real.exp (-(2 * κ) * √↑n * Real.log ↑m)
+'DJR.original_endpoint_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+DJR.typical_selection.{v} {p b : ℝ} (hp : 2 < p) (hb : 1 ≤ b) :
+  ∃ C,
+    0 < C ∧
+      ∀ (q : ℝ),
+        2 ≤ q →
+          q ≤ p →
+            ∀ {Ω : Type v} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+              [MeasureTheory.IsProbabilityMeasure μ] {m : ℕ},
+              1 ≤ m →
+                ∀ (φ : Fin m → Ω → ℂ),
+                  DJR.System μ φ b →
+                    ∀ (n : ℕ),
+                      1 ≤ n →
+                        n ≤ max 1 ⌊(↑m / DJR.kStar μ φ Finset.univ q ^ 2) ^ (q / p)⌋₊ →
+                          n ≤ m ∧
+                            ↑{J ∈ Finset.powersetCard n Finset.univ | C < DJR.kStar μ φ J p}.card / ↑(m.choose n) ≤
+                              Real.exp (-√↑n * Real.log (Real.exp 1 / (↑n / ↑m)))
+'DJR.typical_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS standalone
