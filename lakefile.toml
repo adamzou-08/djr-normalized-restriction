@@ -1,0 +1,13 @@
+name = "djrselection"
+defaultTargets = ["Audit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Audit"
+srcDir = "Lean"
+roots = ["AnalyticCoverTaylor", "AnalyticCoverEnergy", "GreedyNet", "ComplexEntropy", "MultiGreedy", "QuantitativeCover", "EntropyBound", "AnalyticCoverStep", "AnalyticCover", "Levels", "Scaling", "NoLog", "WeightedBands", "DJRProblem", "ClassBounds", "AnalyticCoverNet", "DJRDualBase", "DJRDual", "DJRInterpolationBase", "DJRDualTruncate", "DJRInterpolationScale", "DJRInterpolation", "DJRDualSmall", "GridCosts", "GridCount", "Mostly", "LargeCoords", "Sampling", "SampleTail", "SampleTailNet", "TailApply", "WeightedBandsDual", "GridApply", "GridJoin", "Upper", "DJRInterpolationLeast", "DJRInterpolationActual", "DJRCorollaryScale", "DJRCorollary", "Selection", "DJRInterpolationNorm", "Direct", "GridOldMain", "GridOldRate", "GridOldRateFinal", "Typical", "Audit"]
+moreLeanArgs = ["--tstack=131072", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true"]

@@ -1,0 +1,188 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[hmargin=23mm,vmargin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{empty}
+\newcommand{\head}[3]{{\small Normalized restriction \hfill Lean 4.36.0 \quad / \quad #1 of 3}\par
+ \vspace{1pt}\hrule\vspace{13pt}{\Large\bfseries #2\par}\vspace{2pt}{\itshape #3\par}\vspace{5pt}}
+\newcommand{\parthead}[1]{\par\vspace{6pt}{\large\bfseries #1\par}\vspace{1pt}}
+\newcommand{\lead}[1]{\textbf{#1}\enspace}
+\newcommand{\kk}[1]{K_{#1}^*}
+\newcommand{\bb}{\mathbb}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\file}[1]{{\itshape #1}}
+\begin{document}
+\linespread{1.14}\selectfont
+\head{1}{Selection in bounded orthonormal systems}{A guide to the formal proof of Conjecture 4.2 of Demeter, Jung and Ryou and its endpoint extension}
+
+Let $\Phi=(\varphi_i)_{i=1}^m$ be an orthonormal family on a probability space $(\Omega,\mu)$, with $m\ge1$
+and $|\varphi_i|\le b$ almost everywhere, where $b\ge1$. For each nonempty index set $I$ and real $t\ge2$,
+write $\kk{t}(I)$ for the least nonnegative $k$ such that
+\[
+ \norm{\sum_{i\in I}a_i\varphi_i}_{L^t(\mu)}
+ \le k\, |I|^{1/2-1/t}\left(\sum_{i\in I}|a_i|^t\right)^{1/t}
+ \qquad(a\in\bb C^I).
+\]
+Write $\kk{t}$ for the full family. Both coefficient spaces use counting measure.
+
+\parthead{The selection statement}
+Fix $2<p<\infty$. There is a constant $C=C(p,b)>0$ such that for every $2\le q\le p$ and every system as above,
+there is a nonempty $J$ with
+\[
+ T=\left(\frac{m}{(\kk{q})^2}\right)^{q/p},\qquad
+ \frac{T}{2b^2}\le |J|\le(1+b^2)T,\qquad \kk{p}(J)\le C. \tag{1}
+\]
+The range $q<p$ is the one in [1, p.~15]. The same constant works at $q=p$ without a growth assumption on $\kk{p}$.
+For a direct comparison with [1], start at \file{DJR.normalized\_selection} in \file{Direct.lean}. Its statement uses
+Mathlib's \file{lpNorm}, \file{Measure.count} and \file{IsLeast} throughout.
+
+\parthead{A random subsystem}
+Let $J$ be uniform on all $\binom mn$ sets of size $n$, where $1\le n\le m$. Put $\delta=n/m$ and $L=\log(e/\delta)$.
+For $0<\varepsilon<1$ there is $C_\varepsilon=C(p,b,\varepsilon)>0$ such that for each real $\sqrt n\le h\le n$,
+\[
+ \Pr\!\left\{\kk{p}(J)>(1+\varepsilon)\sqrt\delta\,\kk{p}
+             + C_\varepsilon (h/\sqrt n)^{1-2/p}\right\}
+ \le \exp(-hL). \tag{A}
+\]
+This is \file{DJR.concentration}. The bad sets are counted after testing all coefficient vectors. The parameters
+$n,h$ are fixed before forming the exceptional family. With another constant $C=C(p,b)$, the proof gives
+\[
+ 1\le n\le\max\{1,\lfloor T\rfloor\}
+ \quad\Longrightarrow\quad n\le m,\qquad
+ \Pr\{\kk{p}(J)>C\}\le \exp(-\sqrt n\,L). \tag{2}
+\]
+This last assertion, \file{DJR.typical\_selection}, includes both endpoints $q=2$ and $q=p$.
+
+\parthead{How (A) gives (1) and (2)}
+Orthogonality tested on the all-ones vector gives $\kk{q}\ge1$. Bounding the $p$-moment by the $q$-moment
+times the supremum to the power $p-q$, and applying H\"older to the finite coefficient sums, gives
+\[
+ \kk{p}\le b^{1-q/p}m^{(1-q/p)/2}(\kk{q})^{q/p},\qquad
+ \kk{q}\le b^{1-2/q}m^{1/2-1/q}.
+\]
+The second estimate uses the same argument starting at $2$. Hence $b^{-2}\le T\le m$. For $n\le T$ we have
+$\sqrt{\delta}\,\kk{p}\le b^{1-q/p}$. Set $h=\sqrt n$ and $\varepsilon=1/2$ in (A). If $T<1$, every singleton works.
+Otherwise $\lfloor T\rfloor\ge T/2$, and (2) leaves a good set since $L\ge1$. This proves (1).
+
+\lead{Reading the endpoint.}
+For $q=p$ the target is $m/(\kk{p})^2$. A slowly growing $\kk{p}$ may leave $\log(em/n)$ much smaller than
+$\log m$. The distinction matters for the probability bound even when it has no effect on existence.
+
+\newpage
+\linespread{1.08}\selectfont
+\head{2}{Where the upper tail comes from}{Proof outline for (A). The Lean sources supply the estimates and all choices of constants.}
+Put $r=p/(p-1)$, $d=1/r-1/2$, and $z_i(f)=\int f\overline{\varphi_i}\,d\mu$. By duality it suffices to bound
+$ n^{-d}\|z_J(f)\|_r$ for every $\|f\|_{L^r}\le1$ on a common family of good samples.
+
+\lead{1. Covering by multiplicities.}
+For a nonempty class inside $\|f\|_{L^s}\le R$, $s>1$, $R>0$, the coordinate image admits a sup-norm
+$u$-net of points in that image with
+\[
+ \log N(u)\ \lesssim_{s,b}\ (R/u)^2\log\!\big(e+m(u/R)^2\big),\qquad u>0. \tag{3}
+\]
+The greedy construction draws on [2]. In Lean choose an even integer $a\ge s/(s-1)$ and use
+\[
+ P_f(g)=\int |g|^{a}\,d\mu-\frac{1}{2R}\operatorname{Re}\int f\bar g\,d\mu .
+\]
+Young's inequality bounds $P_f$ below and controls the energy on $P_f\le0$. A polynomial expansion bounds the
+quadratic remainder for corrections along $\pm\varphi_i,\pm i\varphi_i$. If the decoded vector
+$2R\,z(a|g|^{a-2}g)$ misses the target by more than $u/2$, a correction of fixed length proportional to $u/R$
+decreases $P_f$ by at least a constant times $(u/R)^2$. Thus $O_{s,b}((R/u)^2)$ corrections suffice in the
+nontrivial range. Terminal states depend only on the multiplicities. Padding to $k$ steps gives at most
+$\binom{4m+k}{k}$ states. Selecting a representative per occupied state gives (3).
+
+\lead{2. Two classes.}
+Split $f=f_1+f_2$ at $|f|=\delta^{-1/4}$, placing equality in the lower part. For $s=(1+r)/2$,
+$\xi=(r-s)/(4s)$, Bessel's inequality and truncation give
+\[
+ \|z(f_1)\|_2^2\le\delta^{-(2-r)/4},\qquad \|f_2\|_{L^s}\le\delta^\xi .
+\]
+Apply (3) with $(r,1)$ and $(s,\delta^\xi)$. For either class and any coordinate set $S$, duality and the
+$p$-bound obtained from $2$ on $S$ give $\sum_{i\in S}|z_i|^r\le b^r |S|^{1-r/p}$. This also bounds the number
+of coordinates exceeding $v>0$ by $(b/v)^p$. These two consequences suffice in place of a strong $\ell^p$ estimate.
+
+\lead{3. Sampling without replacement.}
+Write $H_z(u)=\{i:|z_i|>u\}$. For fixed $H$, counting prescribed $k$-subsets gives
+$\Pr\{|J\cap H|\ge k\}\le(e\delta|H|/k)^k$. A product estimate for the elementary symmetric mean gives
+$\Pr\{|J\cap H|>(1+\tau)\delta|H|+B\}\le(1+\tau)^{-B}$. Apply the estimates on nets of radius $\tau u$.
+The cutoffs are $\lambda_1=h^{-1/p}$ and $\lambda_2=h^{-1/p}L^{-1/r}$. The sampled mass above each cutoff is
+$O(h^{1-r/p})$ in the $r$-th power. Below the cutoffs, at $u=u_j=(1+\tau)^j/\sqrt n$, the bounds are
+\[
+ \begin{aligned}
+ |J\cap H_{z^{(1)}}(u)|&\le A((1+j)u^{-2}+h),\\
+ |J\cap H_{z^{(2)}}(u)|&\le (1+\tau)\delta |H_{z^{(2)}}((1-2\tau)u)|+A((1+j)u^{-2}+hL).
+ \end{aligned}
+\]
+Here $z^{(i)}=z(f_i)$. At these levels (3) bounds the two log cardinalities by
+$O(u^{-2}(L+j))$ and $O(u^{-2}(1+j))$, respectively. In the first class, Bessel's estimate makes the base
+in the prescribed-subset bound at most $e^{-L/2}$ for large $A$. In the second, the factor $\delta^{2\xi}$
+in the covering estimate absorbs $L$. The union over both classes, cutoffs and active levels costs at most
+$e^{-hL}$ by the choice of $A$ in \file{upper\_uniform}.
+
+\lead{4. Retaining the leading coefficient.}
+Weight the hit bounds by $u_{j+1}^r-u_j^r$. Since $r<2$, the grid errors sum to
+$O(n^{1-r/2}+h\lambda_1^r+hL\lambda_2^r)=O(h^{1-r/p})$. The population term telescopes. Choose
+$\tau\in(0,1/4)$ with $(1+\tau)^{1/r}(1+\tau)/(1-2\tau)\le1+\varepsilon$.
+Take roots, apply the triangle inequality and use $\|z(f_2)\|_r\le m^d\kk{p}$. Dividing by $n^d$ yields (A).
+
+\newpage
+\linespread{1.04}\selectfont
+\head{3}{Checking the formal statements}{Source map for DJRStandalone.lean and the equivalent modular edition}
+\lead{Start with the quantifiers.}
+In \file{normalized\_selection} the constant $C$ is chosen before $q$, the probability space, $m$ and $\Phi$.
+The hypotheses specify measurability, the almost-everywhere bound $b$ and the complex orthogonality integral.
+The population constant $K$ is supplied with a proof of minimality. The coefficients on the selected family
+are functions on the subtype $J$, so its cardinality and its counting measure occur together.
+
+\parthead{Selected declarations}
+The locations below refer to the start of each declaration in the single file. All names in this table are in the
+namespace \file{DJR}. In the modular edition, look under \file{Lean/}.
+\par\medskip
+{\renewcommand{\arraystretch}{1.26}
+\begin{tabular*}{\linewidth}{@{}r@{\hspace{12pt}}l@{\extracolsep{\fill}}l@{}}
+\hline
+\textbf{Line}&\textbf{Declaration}&\textbf{Module}\\\hline
+4302&\file{normalized\_selection}&Direct\\
+4185&\file{conjecture\_4\_2}&Selection\\
+4165&\file{selection\_endpoint}&Selection\\
+4148&\file{concentration}&Selection\\
+4627&\file{typical\_selection}&Typical\\
+4276&\file{kStar\_norm\_characterization}&DJRInterpolationNorm\\
+3713&\file{upper\_uniform}&Upper\\
+4369&\file{original\_theorem\_one}&GridOldMain\\
+4564&\file{original\_corollary}&GridOldRateFinal\\
+4588&\file{original\_endpoint\_corollary}&GridOldRateFinal\\\hline
+\end{tabular*}}
+\par\medskip
+\lead{Norm conventions.}
+\file{Bound} (1525) takes $p$-th powers on both sides. The least constant is defined by an infimum in
+\file{kStar} (3864), proved admissible and minimal in \file{kStar\_isLeast} (3871), and identified with the
+norm formulation at 4276. The functions in the norm tests belong to the requisite $L^p$ spaces.
+\file{concentration} divides the number of failing $n$-subsets by $\binom mn$.
+
+\lead{Earlier draft.}
+The last three entries recover Theorem 1 and both cases of Corollary 2 of the seven-page draft.
+At $q<p$, for $m\ge b^{q-2}$ and $n=\lfloor T\rfloor$, failure is at most
+$\exp(-(1-q/p)\sqrt n\log m)$. At $q=p$ the corresponding $\log m$ estimate assumes $\kk{p}\ge m^\kappa$,
+$\kappa>0$, and $m\ge b^{p-2}$. The density-dependent estimate (2) has no such assumptions.
+
+\parthead{Verification and scope}
+The review package includes a pinned environment, source hashes, the output of \file{\#print axioms}
+and instructions for fresh compilation and proof replay. The ten entries above are the export roots.
+The permitted axioms are \file{propext}, \file{Classical.choice} and \file{Quot.sound}.
+
+The scope is (A) and the selection conclusions. The lower tail (A$'$), sharpness examples, mixed norms,
+simultaneous ordering and the quartic application are outside this formalization.
+The argument, code and guide were developed with substantial assistance from ChatGPT. Expert comparison
+with [1] and assessment of priority remain separate questions.
+
+\vfill\hrule\smallskip
+{
+[1] C. Demeter, H. Jung and D. Ryou, \emph{Maximal $\Lambda(p)$-subsets of manifolds},
+arXiv:2411.04248v1, p.~15, Conjecture 4.2.\par
+[2] W. Burstein, A. Iosevich and B. Krause, \emph{Bourgain's Lambda(p) selection theorem: a greedy proof with
+polynomial failure bounds}, arXiv:2609.12566.\par}
+\end{document}
